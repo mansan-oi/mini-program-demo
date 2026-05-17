@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo 清单</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Todo</h1>
+      <p class="subtitle">记录待办，专注当下</p>
+    </header>
+
+    <form class="input-form" id="todo-form" autocomplete="off">
+      <input
+        type="text"
+        id="todo-input"
+        class="todo-input"
+        placeholder="添加新任务…"
+        maxlength="200"
+        aria-label="新任务"
+      >
+      <button type="submit" class="btn-add" aria-label="添加任务">添加</button>
+    </form>
+
+    <div class="toolbar">
+      <div class="filters" role="tablist">
+        <button type="button" class="filter-btn active" data-filter="all">全部</button>
+        <button type="button" class="filter-btn" data-filter="active">进行中</button>
+        <button type="button" class="filter-btn" data-filter="completed">已完成</button>
+      </div>
+      <button type="button" class="btn-clear" id="clear-completed" hidden>清除已完成</button>
+    </div>
+
+    <ul class="todo-list" id="todo-list" aria-live="polite"></ul>
+
+    <footer class="footer">
+      <span id="items-left">0 项待办</span>
+    </footer>
+  </div>
+
+  <template id="todo-item-template">
+    <li class="todo-item">
+      <label class="todo-check">
+        <input type="checkbox" class="todo-checkbox">
+        <span class="checkmark"></span>
+      </label>
+      <span class="todo-text"></span>
+      <button type="button" class="btn-delete" aria-label="删除任务">×</button>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
